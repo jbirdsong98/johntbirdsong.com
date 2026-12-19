@@ -1,29 +1,4 @@
-const themeToggle = document.querySelector(".theme-toggle");
 const root = document.documentElement;
-
-function setTheme(theme) {
-  root.dataset.theme = theme;
-  const isLight = theme === "light";
-  themeToggle.textContent = isLight ? "Dark mode" : "Light mode";
-  themeToggle.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} theme`);
-  themeToggle.setAttribute("aria-pressed", String(isLight));
-}
-
-try {
-  if (localStorage.getItem("theme") === "light") setTheme("light");
-} catch {
-  // The site remains usable when storage is unavailable.
-}
-
-themeToggle.addEventListener("click", () => {
-  const theme = root.dataset.theme === "light" ? "dark" : "light";
-  setTheme(theme);
-  try {
-    localStorage.setItem("theme", theme);
-  } catch {
-    // Theme changes still work for the current page view.
-  }
-});
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
